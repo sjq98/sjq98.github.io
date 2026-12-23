@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="spectrum" x1="0" x2="1" y2="0">
+      <stop stop-color="#a3ff78"/><stop offset=".125" stop-color="#28edbe"/><stop offset=".22" stop-color="#39bbff"/><stop offset=".29" stop-color="#447bff"/>
+      <stop offset=".48" stop-color="#8f75ff"/><stop offset=".65" stop-color="#d271ff"/>
+      <stop offset=".75" stop-color="#ff669e"/><stop offset=".86" stop-color="#ff805a"/><stop offset=".93" stop-color="#ffda6c"/><stop offset="1" stop-color="#ffea96"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2=".08" y2="1">
+      <stop stop-color="#aefbff" stop-opacity=".6"/><stop offset=".58" stop-color="#6272ff" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#ffa4ca" stop-opacity=".46"/><stop offset="1" stop-color="#ffc484" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="haze" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="65"/></filter>
+    <filter id="silk" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="edge" x="-10%" width="120%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <path id="wave" d="M-150 266 C125 313 107 708 560 752 S1192 669 1580 230"/>
+    <path id="fold" d="M-110 586 C327 177 542 1220 1155 701 S1388 443 1660 395"/>
+    <path id="rim" d="M-110 231 C142 214 161 935 870 774 S1230 450 1560 470"/>
+    <path id="high" d="M-140 378 C139 155 347 272 584 96 S1152 -86 1570 290"/>
+  </defs>
+  <g stroke="url(#spectrum)" filter="url(#haze)">
+    <use href="#high" stroke-width="152" opacity=".54"/>
+    <use href="#wave" stroke-width="182" opacity=".82"/>
+    <use href="#fold" stroke-width="137" opacity=".48"/>
+  </g>
+  <g stroke="url(#spectrum)" filter="url(#silk)">
+    <use href="#wave" stroke-width="50" opacity=".55"/>
+    <use href="#fold" stroke-width="35" opacity=".48"/>
+    <use href="#rim" stroke-width="61" opacity=".32"/>
+    <use href="#high" stroke-width="45" opacity=".21"/>
+  </g>
+  <path d="M-150 266 C125 313 107 708 560 752 S1192 669 1580 230 L1590 468 C1300 430 1230 679 870 774 S142 214 -110 231Z" fill="url(#veil)" opacity=".61"/>
+  <g stroke="url(#spectrum)" filter="url(#edge)">
+    <use href="#wave" stroke-width="8" opacity=".61"/>
+    <use href="#fold" stroke-width="5" opacity=".46"/>
+    <use href="#rim" stroke-width="5" opacity=".45"/>
+  </g>
+  <g stroke="#f7f5ff" stroke-width="1.2">
+    <use href="#wave" opacity=".4"/><use href="#fold" opacity=".2"/><use href="#rim" opacity=".22"/>
+  </g>
+</svg>

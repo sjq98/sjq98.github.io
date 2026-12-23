@@ -52,13 +52,30 @@ portfolio({
   }
 });
 
-const stars = document.querySelector('.stars');
-for (let i = 0; i < 66; i++) {
-  const star = document.createElement('i');
-  const angle = i * 2.4;
-  const radius = 34 + i * 7 % 22;
-  star.style.left = (50 + radius * Math.sin(angle)) + '%';
-  star.style.top = (50 + radius * .84 * Math.cos(angle)) + '%';
-  star.style.animationDelay = (-i * .37) + 's';
-  stars.append(star);
+// Client coordinates keep the light under the pointer even when the page scrolls.
+const light = document.querySelector('.spotlight');
+let frame, touchTimeout, x, y;
+function showLight(event) {
+  x = event.clientX;
+  y = event.clientY;
+  clearTimeout(touchTimeout);
+  if (event.pointerType === 'touch') touchTimeout = setTimeout(hideLight, 800);
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = null;
+    light.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+    light.classList.add('lit');
+  });
 }
+function hideLight() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  light.classList.remove('lit');
+}
+window.addEventListener('pointermove', showLight, { passive:true });
+window.addEventListener('pointerdown', showLight, { passive:true });
+document.documentElement.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'touch') hideLight();
+});
+window.addEventListener('blur', hideLight);
+document.addEventListener('visibilitychange', hideLight);

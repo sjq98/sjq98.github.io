@@ -65,11 +65,54 @@ document.querySelector('#advance').onclick = () => {
   document.querySelector('#storyNumber').textContent = '0' + (next + 1) + ' / 03';
 };
 
-const glints = document.querySelector('.glints');
-[[53,23],[63,12],[91,38],[49,63],[44,66],[56,72],[7,85],[85,84],[21,92],[96,72]].forEach(([x,y],i) => {
-  const glint = document.createElement('i');
-  glint.style.left = x + '%';
-  glint.style.top = y + '%';
-  glint.style.animationDelay = -i * .73 + 's';
-  glints.append(glint);
+const garden = document.querySelector('.garden');
+const wheel = garden.querySelector('.wheel');
+const smallWheel = garden.querySelector('.small-wheel');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const intro = document.querySelector('#intro');
+let hovering = false, pulse = false, pulseEnd;
+let frame, lastTime, angle = 0, speed = 0;
+
+// Keep the last angle when the breeze subsides so the petals never snap back.
+function spin(time) {
+  const dt = Math.min((time - lastTime) / 1000, .05);
+  lastTime = time;
+  const windy = garden.classList.contains('windy');
+  speed += ((windy ? 142 : 0) - speed) * (1 - Math.exp(-dt * (windy ? 4 : 5)));
+  angle = (angle + speed * dt) % 720;
+  wheel.setAttribute('transform', 'rotate(' + angle + ')');
+  smallWheel.setAttribute('transform', 'rotate(' + (19 + angle * 1.5) + ')');
+  frame = windy || speed > 1 ? requestAnimationFrame(spin) : null;
+}
+function updateWind() {
+  const visible = intro.classList.contains('visible');
+  const active = visible && (hovering || pulse);
+  garden.classList.toggle('windy', active);
+  if (!visible || reducedMotion.matches) {
+    cancelAnimationFrame(frame);
+    frame = null;
+    speed = 0;
+  } else if (active && !frame) {
+    lastTime = performance.now();
+    frame = requestAnimationFrame(spin);
+  }
+}
+function hover(value) {
+  hovering = value;
+  updateWind();
+}
+garden.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'touch') hover(true);
 });
+garden.addEventListener('pointerleave', () => hover(false));
+garden.addEventListener('pointercancel', () => hover(false));
+garden.addEventListener('click', event => {
+  if (hovering && event.detail) return;
+  clearTimeout(pulseEnd);
+  pulse = true;
+  updateWind();
+  pulseEnd = setTimeout(() => { pulse = false; updateWind(); }, 3200);
+});
+window.addEventListener('blur', () => hover(false));
+reducedMotion.addEventListener('change', updateWind);
+new MutationObserver(updateWind).observe(intro, { attributeFilter:['class'] });
