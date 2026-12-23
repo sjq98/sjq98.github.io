@@ -1,0 +1,104 @@
+* { box-sizing: border-box }
+html { scroll-padding-top: var(--bar); scroll-behavior: smooth }
+body { margin:0; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased }
+[hidden] { display:none !important }
+a { color:inherit; text-decoration:none }
+button { border:0; padding:0; background:none; color:inherit; font:inherit; cursor:pointer }
+a,button { touch-action:manipulation }
+button:focus-visible,a:focus-visible,video:focus-visible { outline:3px solid var(--focus); outline-offset:4px }
+img,video { display:block; max-width:100% }
+svg { width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0 }
+.symbols { position:absolute; width:0; height:0; overflow:hidden }
+.skip { position:fixed; z-index:10; padding:1em; top:-200px; background:var(--paper) }
+.skip:focus { top:0 }
+h1,h2,h3,p { margin:0 }
+p { color:var(--text); line-height:1.75 }
+.wrap { width:min(86%,1180px); margin-inline:auto }
+header { z-index:5; position:sticky; top:0; background:var(--header); border-bottom:1px solid var(--line) }
+.bar,nav,.logo,.actions,.btn,.contact,nav a,.go,.sectionhead,.projectline,footer .wrap,.meta { display:flex; align-items:center }
+.bar { height:calc(var(--bar) - 1px); justify-content:space-between; gap:24px }
+nav { gap:clamp(18px,2.4vw,42px) }
+nav a { gap:7px; min-height:44px; position:relative; color:var(--text) }
+nav a[aria-current],nav a:hover,.go:hover,footer a:hover { color:var(--accent) }
+nav a[aria-current]::after { content:""; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--accent) }
+.logo { gap:10px; font-size:21px; font-weight:700; letter-spacing:-.04em }
+.contact,.btn,.go { gap:10px; font-weight:650; justify-content:center; min-height:44px; font-size:15px }
+.btn { min-height:52px; padding:0 24px }
+.actions { gap:16px; flex-wrap:wrap }
+#menu { display:none; width:40px; height:44px }
+#menu i { display:block; width:22px; height:2px; background:currentColor; margin:5px auto }
+#menu[aria-expanded=true] i:first-child { transform:translateY(3.5px) rotate(45deg) }
+#menu[aria-expanded=true] i:last-child { transform:translateY(-3.5px) rotate(-45deg) }
+#intro { overflow:hidden; position:relative; isolation:isolate }
+.section { padding-block:clamp(42px,5.5vw,84px) }
+.sectionhead,.projectline,.meta { justify-content:space-between; gap:16px; flex-wrap:wrap }
+.sectionhead { margin-bottom:32px }
+.filter,.switch { display:flex; gap:6px; flex-wrap:wrap }
+.filter button, .switch button { padding:0 16px; min-height:42px; font-size:15px; font-weight:600 }
+.projects { display:grid; gap:42px 32px }
+.project { text-align:left; align-self:start; min-width:0 }
+.art { display:flex; aspect-ratio:1.72; position:relative; overflow:hidden; align-items:center; justify-content:center }
+.art img { width:87%; transition:transform .4s; box-shadow:0 14px 42px #09162238 }
+.project:hover .art img { transform:scale(1.045) }
+.projectline { font-weight:700; margin:20px 0 6px; font-size:25px }
+.projectline svg { width:22px; height:22px }
+.desc { display:block; color:var(--text); line-height:1.65 }
+footer { border-top:1px solid var(--line) }
+footer .wrap { padding-block:28px; gap:24px; color:var(--text); font-size:14px }
+footer a:first-child { margin-left:auto }
+footer a { padding-block:10px }
+html:has(dialog[open]) { overflow:hidden }
+dialog { margin:auto; padding:0; width:min(875px,94vw); max-width:none; max-height:89dvh; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius); overscroll-behavior:contain }
+dialog::backdrop { background:#030b1bc9; backdrop-filter:blur(7px) }
+#close { float:right; position:sticky; top:12px; margin:12px 12px 0 0; width:44px; height:44px; display:grid; place-content:center; font:30px/1 Arial; z-index:2; border-radius:var(--radius); background:var(--paper); border:1px solid var(--line) }
+#details { padding:clamp(20px,3vw,38px) }
+#details h2 { font-size:clamp(24px,3vw,36px); line-height:1.24; margin:10px 22px 22px 0 }
+.kicker { font-size:14px; color:var(--accent); font-weight:bold; padding-right:40px }
+.viewer { background:#080e1b; color:white; display:grid; place-items:center; position:relative; overflow:hidden }
+.viewer > video,.viewer > img { width:100%; max-height:52dvh; object-fit:contain; aspect-ratio:16/9 }
+.viewer > img { aspect-ratio:1.5 }
+.viewer.vertical > video { aspect-ratio:4/3; max-height:59dvh }
+.viewer .failure { text-align:center; padding:30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px }
+.failure a,.failure button,.caption-error a { text-decoration:underline; text-underline-offset:4px; padding-block:8px }
+.caption-error { padding:10px; font-size:14px; color:#fff }
+.switch { margin:16px 0 20px }
+#details p + p { margin-top:12px }
+.meta { margin-top:24px; border-top:1px solid var(--line); padding-top:14px; font-size:14px }
+@media (max-width: 1000px) {
+  .wrap { width:90% }
+  .bar { gap:10px }
+  .contact { margin-left:auto }
+  #menu { display:block }
+  nav { display:none; position:absolute; top:100%; left:0; right:0; background:var(--panel); padding:16px 5% 24px; box-shadow:0 20px 26px #00121c24; overflow:auto; max-height:calc(100dvh - var(--bar)); border-bottom:1px solid var(--line) }
+  nav.open { display:block }
+  nav a { padding-block:12px }
+  .projects { gap:28px 18px }
+  .btn { min-height:48px; padding:0 18px }
+}
+@media (max-width: 680px) {
+  .projects { grid-template-columns:1fr !important }
+  .actions { gap:12px }
+  .btn { padding:0 15px; font-size:14px; gap:7px }
+  .filter button,.switch button { padding:0 12px; font-size:14px }
+  .sectionhead { margin-bottom:24px }
+  .logo { gap:6px; font-size:18px }
+  .logo img { width:30px; height:30px }
+  .contact { font-size:13px; gap:6px; min-height:39px }
+  .projectline { margin:14px 0 5px; font-size:22px }
+  footer .wrap { gap:15px; padding-block:18px; font-size:13px }
+  .switch { gap:5px }
+  #details { padding:16px }
+  #details h2 { margin-right:30px }
+  .viewer.vertical > video { aspect-ratio:3/4 }
+  #close { margin:8px 8px 0 0 }
+}
+@media (max-width: 369px) {
+  .btn { padding-inline:11px; font-size:13px; gap:5px }
+  .actions { gap:8px }
+  .logo { font-size:16px }
+}
+#intro:not(.visible) * { animation-play-state:paused !important }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { animation:none !important; transition:none !important }
+}
