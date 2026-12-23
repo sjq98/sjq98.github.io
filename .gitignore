@@ -10,6 +10,9 @@
 !/site.js
 !/sitemap.xml
 !/aurora.svg
+!/air/
+/air/*
+!/air/*.webp
 !/base.css
 !/portfolio.js
 

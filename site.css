@@ -118,4 +118,82 @@ h2 { font-size:clamp(34px,3.6vw,52px); line-height:1.1 }
   .actions { margin-top:16px }
   .btn { min-height:44px }
 }
+/* The objects frame a clear reading area. Bound their scale by the shorter side. */
+.flights { position:absolute; inset:0; max-width:2000px; margin:auto; pointer-events:none; user-select:none }
+.prop { --unit:min(1vw,1.66svh,19px); position:absolute; top:var(--y); left:var(--x); width:calc(var(--size) * var(--unit)); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:auto }
+.prop img { width:100%; height:auto; pointer-events:none; filter:drop-shadow(0 .7em .77em #09052640);
+  transform:rotate(var(--tilt,0deg)); animation:drift var(--period) ease-in-out infinite alternate;
+  animation-delay:var(--phase); -webkit-user-drag:none }
+.camera     { --x:14%; --tilt:-8deg; --y:33%; --size:12.9; --period:4.1s; --phase:-2s }
+.orange     { --x:30%; --y:15%; --size:6.6; --period:3.4s; --phase:-.4s }
+.headphones { --x:76%; --y:17%; --size:9.2; --period:4.6s; --phase:-2.7s }
+.shades     { --x:86%; --y:47%; --size:14.4; --period:3.9s; --phase:-3.4s }
+.cherries   { --x:24%; --y:71%; --size:8.6; --period:3.8s; --phase:-3s; --tilt:-8deg }
+.gamepad    { --x:74%; --y:76%; --size:11.4; --period:4.8s; --phase:-1.5s; --tilt:-35deg }
+.code       { --x:8.5%; --y:64%; --size:5; --period:3.2s; --phase:-2.7s }
+.spark      { --x:91%; --y:19%; --size:4.45; --period:3.6s; --phase:-.7s }
+@keyframes drift {
+  from { transform:translate(-2%,5%) rotate(calc(var(--tilt,0deg) - 5deg)) }
+  to { transform:translate(2%,-6%) rotate(calc(var(--tilt,0deg) + 5deg)) }
+}
+.lead { position:relative; z-index:1 }
+@media (min-width:741px) and (max-width:1180px) {
+  .cherries { --x:18%; --y:72% }
+  .gamepad { --x:81% }
+  .orange { --x:25% }
+  .headphones { --x:79%; --y:15% }
+  .prop { --unit:min(1.08vw,1.65svh) }
+  .code { --x:7%; --y:58% }
+}
+@media (min-width:741px) and (min-height:521px) and (max-height:650px) {
+  .hero { min-height:max(432px,100svh - var(--bar)); padding:36px 0 64px }
+  .gamepad { --x:82% }
+  .headphones { --x:80%; --y:16% }
+}
+@media (max-width:740px) and (min-height:521px), (orientation:portrait) and (max-width:740px) {
+  /* The center row follows the copy, leaving the other rows for the throw. */
+  #intro { display:grid; min-height:calc(100svh - var(--bar)); grid-template-rows:minmax(98px,1fr) auto minmax(98px,1fr) }
+  .hero { grid-row:2; min-height:0; padding:0 }
+  .flights { display:contents }
+  .prop { --unit:min(1vw,.5svh,5.6px); grid-row:1 / 2 }
+  .camera { --x:17%; --y:51%; --size:24 }
+  .orange { --x:47%; --y:31%; --size:13.5 }
+  .headphones { --x:80%; --y:52%; --size:21 }
+  .shades { grid-row:3 / 4; --x:79%; --y:43%; --size:26 }
+  .cherries { grid-row:3 / 4; --x:19%; --y:42%; --size:19 }
+  .gamepad { grid-row:3 / 4; --x:47%; --y:68%; --size:23 }
+  .spark { grid-row:2 / 3; --x:10%; --y:32%; --size:8 }
+  .code { grid-row:2 / 3; --x:90%; --y:41%; --size:10.5 }
+  .lead { pointer-events:none }
+  .lead > * { pointer-events:auto }
+  h1 { width:fit-content; margin-inline:auto }
+}
+@media (max-width:740px) and (max-height:735px) {
+  h1 { font-size:min(13vw,61px); margin:14px auto }
+  .actions { margin-top:18px }
+}
+@media (max-width:740px) and (max-height:640px) {
+  h1 { font-size:min(13.8vw,57px); margin:12px auto }
+  h1 strong { display:inline }
+  .code,.spark { display:none }
+  .hero .lead p { font-size:15px }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .prop { --unit:min(.9vw,1.85svh) }
+  .cherries { --x:12%; --y:78% }
+  .camera { --x:11% }
+  .orange { --x:23%; --y:16% }
+  .headphones { --x:80%; --y:17% }
+  .shades { --x:89% }
+  .gamepad { --x:86%; --y:82% }
+  .code,.spark { display:none }
+  .lead { max-width:67vw }
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:680px) {
+  .orange,.headphones { display:none }
+  .camera { --x:10%; --y:26% }
+  .shades { --x:90%; --y:31% }
+  .hero .lead p { max-width:60vw }
+  h1 { font-size:8vw }
+}
 @media (forced-colors:active) { h1 strong { color:CanvasText } }

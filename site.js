@@ -79,3 +79,46 @@ document.documentElement.addEventListener('pointerleave', event => {
 });
 window.addEventListener('blur', hideLight);
 document.addEventListener('visibilitychange', hideLight);
+
+// Animate the image, keeping its pointer target stationary throughout the throw.
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const props = document.querySelectorAll('.prop');
+const lead = document.querySelector('.lead');
+const throws = new Map();
+function toss(prop, entering) {
+  if (motion.matches || throws.has(prop)) return;
+  const { width, top, left, bottom } = prop.getBoundingClientRect();
+  if (!width) return;
+  const side = left < innerWidth / 2 ? -1 : 1;
+  const copy = lead.getBoundingClientRect();
+  const ceiling = Math.max(document.querySelector('header').offsetHeight,
+    top >= copy.bottom ? copy.bottom + 6 : 0);
+  const rise = Math.min(width * .48, Math.max(0, top - ceiling) * .67, 75);
+  const start = bottom < copy.top ? Math.min(width, (copy.top - bottom) * .72) : width;
+  const frames = [];
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24;
+    const arc = 4 * t * (1 - t);
+    const x = side * width * (entering ? -.12 * (1 - t) : .07 * arc);
+    const y = entering ? start * (1 - t) ** 2 - rise * .63 * arc : -rise * arc;
+    const tilt = side * (entering ? -34 * (1 - t) : 18 * Math.sin(2 * Math.PI * t) * arc);
+    frames.push({ translate:x+'px '+y+'px', rotate:tilt+'deg', opacity:entering ? Math.min(1,t*4) : 1 });
+  }
+  const flight = prop.firstElementChild.animate(frames, {
+    duration:entering ? 750 + width * 1.7 : 620, easing:'cubic-bezier(.2,.45,.54,.95)'
+  });
+  throws.set(prop,flight);
+  flight.onfinish = flight.oncancel = () => throws.delete(prop);
+}
+for (const prop of props) {
+  if (scrollY === 0) toss(prop,true);
+  prop.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'touch') toss(prop,false);
+  });
+  prop.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') toss(prop,false);
+  });
+}
+motion.addEventListener('change', () => {
+  if (motion.matches) for (const flight of throws.values()) flight.cancel();
+});
