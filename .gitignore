@@ -1,0 +1,26 @@
+# Only public portfolio files belong on this branch.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/site.css
+!/site.js
+!/mark.svg
+!/share.jpg
+!/robots.txt
+!/sitemap.xml
+!/media/
+/media/*
+!/media/*.jpg
+!/media/*.png
+!/media/*.vtt
+!/media/*.mp4
+# Local editing material
+/media/item3.mp4
+/media/item*.vtt
+/media/item5.jpg
+/media/item7.jpg
+/media/item8.jpg
+/media/item9.jpg
+/media/item10.jpg
+/media/review-ready-1280.png
